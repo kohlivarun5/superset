@@ -131,6 +131,10 @@
 		"./remote-control-protocol": {
 			"types": "./src/remote-control-protocol.ts",
 			"default": "./src/remote-control-protocol.ts"
+		},
+		"./web-port-protocol": {
+			"types": "./src/web-port-protocol.ts",
+			"default": "./src/web-port-protocol.ts"
 		}
 	},
 	"scripts": {

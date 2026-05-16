@@ -17,6 +17,9 @@
 	"private": true,
 	"scripts": {
 		"dev": "turbo run dev dev:caddy --filter=@superset/api --filter=@superset/web --filter=@superset/desktop --filter=electric-proxy --filter=//",
+		"dev:web-port": "SKIP_ENV_VALIDATION=1 NEXT_PUBLIC_API_URL=http://localhost:3000 NEXT_PUBLIC_WEB_URL=http://localhost:3000 NEXT_PUBLIC_MARKETING_URL=http://localhost:3000 NEXT_PUBLIC_DOCS_URL=http://localhost:3000 NEXT_PUBLIC_POSTHOG_KEY=local NEXT_PUBLIC_POSTHOG_HOST=http://localhost:3000 turbo run dev --filter=@superset/server --filter=@superset/web --filter=//",
+		"dev:server": "bun --cwd apps/server dev",
+		"dev:web": "bun --cwd apps/web dev",
 		"dev:all": "turbo dev",
 		"dev:desktop": "turbo run dev dev:caddy --filter=@superset/api --filter=@superset/desktop --filter=electric-proxy --filter=//",
 		"dev:caddy": "dotenv -- caddy run --config Caddyfile",

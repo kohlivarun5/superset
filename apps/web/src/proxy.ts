@@ -1,5 +1,3 @@
-import { auth } from "@superset/auth/server";
-import { headers } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
 
 const publicRoutes = [
@@ -9,6 +7,7 @@ const publicRoutes = [
 	"/api/auth/desktop",
 	"/accept-invitation",
 	"/cli/auth/code",
+	"/local",
 	// Anonymous remote-control viewers: the per-session HMAC in the URL
 	// fragment is the credential, not a Superset user session. The page
 	// itself lives outside `(agents)` so it doesn't hit the agents-only
@@ -21,11 +20,19 @@ function isPublicRoute(pathname: string): boolean {
 }
 
 export default async function proxy(req: NextRequest) {
+	const pathname = req.nextUrl.pathname;
+
+	if (isPublicRoute(pathname) && pathname.startsWith("/local")) {
+		return NextResponse.next();
+	}
+
+	const [{ auth }, { headers }] = await Promise.all([
+		import("@superset/auth/server"),
+		import("next/headers"),
+	]);
 	const session = await auth.api.getSession({
 		headers: await headers(),
 	});
-
-	const pathname = req.nextUrl.pathname;
 
 	if (
 		session &&
